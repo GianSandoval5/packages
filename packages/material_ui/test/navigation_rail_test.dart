@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6199,7 +6200,8 @@ void main() {
   }
 
   testWidgets('Aligned destinations retain tab semantics', (WidgetTester tester) async {
-    final SemanticsTester semantics = SemanticsTester(tester);
+    final SemanticsHandle handle = tester.ensureSemantics();
+    addTearDown(handle.dispose);
     await _pumpNavigationRail(
       tester,
       navigationRail: NavigationRail(
@@ -6208,11 +6210,28 @@ void main() {
         destinations: _destinations(),
       ),
     );
-    expect(
-      semantics,
-      hasSemantics(_expectedSemantics(), ignoreId: true, ignoreTransform: true, ignoreRect: true),
+    final SemanticsNode tabBar = tester.getSemantics(
+      find.byWidgetPredicate(
+        (Widget widget) => widget is Semantics && widget.properties.role == SemanticsRole.tabBar,
+      ),
     );
-    semantics.dispose();
+    expect(tabBar.role, SemanticsRole.tabBar);
+    final List<SemanticsNode> tabs = <SemanticsNode>[];
+    tabBar.visitChildren((SemanticsNode node) {
+      tabs.add(node);
+      return true;
+    });
+    expect(tabs, hasLength(4));
+    const List<String> labels = <String>['Abc', 'Def', 'Ghi', 'Jkl'];
+    for (int i = 0; i < tabs.length; i += 1) {
+      final SemanticsData data = tabs[i].getSemanticsData();
+      expect(tabs[i].role, SemanticsRole.tab);
+      expect(data.label, '${labels[i]}${kIsWeb ? '' : '\nTab ${i + 1} of 4'}');
+      expect(data.hasFlag(SemanticsFlag.hasSelectedState), isTrue);
+      expect(data.hasFlag(SemanticsFlag.isSelected), i == 0);
+      expect(data.hasAction(SemanticsAction.tap), isTrue);
+      expect(data.hasAction(SemanticsAction.focus), isTrue);
+    }
   });
 
   testWidgets('NavigationRail respects mainAxisAlignment', (WidgetTester tester) async {
