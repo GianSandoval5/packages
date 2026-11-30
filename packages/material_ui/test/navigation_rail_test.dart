@@ -6152,7 +6152,7 @@ void main() {
     testWidgets('NavigationRail distributes destinations for $alignment', (
       WidgetTester tester,
     ) async {
-      const List<IconData> icons = <IconData>[
+      const icons = <IconData>[
         Icons.favorite,
         Icons.bookmark_border,
         Icons.star_border,
@@ -6166,7 +6166,7 @@ void main() {
         (Widget widget) => widget is Semantics && widget.properties.role == SemanticsRole.tabBar,
       );
       final Rect packedGroup = tester.getRect(tabBar);
-      final List<double> packedOffsets = <double>[
+      final packedOffsets = <double>[
         for (final IconData icon in icons) tester.getCenter(find.byIcon(icon)).dy - packedGroup.top,
       ];
 
@@ -6188,7 +6188,7 @@ void main() {
         MainAxisAlignment.spaceAround => (freeSpace / 8, freeSpace / 4),
         MainAxisAlignment.spaceEvenly => (freeSpace / 5, freeSpace / 5),
       };
-      for (int i = 0; i < icons.length; i += 1) {
+      for (var i = 0; i < icons.length; i += 1) {
         expect(
           tester.getCenter(find.byIcon(icons[i])).dy,
           closeTo(rail.top + 8.0 + leadingSpace + packedOffsets[i] + i * betweenSpace, 0.01),
@@ -6215,14 +6215,14 @@ void main() {
         ),
       );
       expect(tabBar.role, SemanticsRole.tabBar);
-      final List<SemanticsNode> tabs = <SemanticsNode>[];
+      final tabs = <SemanticsNode>[];
       tabBar.visitChildren((SemanticsNode node) {
         tabs.add(node);
         return true;
       });
       expect(tabs, hasLength(4));
-      const List<String> labels = <String>['Abc', 'Def', 'Ghi', 'Jkl'];
-      for (int i = 0; i < tabs.length; i += 1) {
+      const labels = <String>['Abc', 'Def', 'Ghi', 'Jkl'];
+      for (var i = 0; i < tabs.length; i += 1) {
         final SemanticsData data = tabs[i].getSemanticsData();
         expect(tabs[i].role, SemanticsRole.tab);
         expect(data.label, '${labels[i]}${kIsWeb ? '' : '\nTab ${i + 1} of 4'}');
