@@ -6152,6 +6152,24 @@ void main() {
     testWidgets('NavigationRail distributes destinations for $alignment', (
       WidgetTester tester,
     ) async {
+      const List<IconData> icons = <IconData>[
+        Icons.favorite,
+        Icons.bookmark_border,
+        Icons.star_border,
+        Icons.hotel,
+      ];
+      await _pumpNavigationRail(
+        tester,
+        navigationRail: NavigationRail(selectedIndex: 0, destinations: _destinations()),
+      );
+      final Finder tabBar = find.byWidgetPredicate(
+        (Widget widget) => widget is Semantics && widget.properties.role == SemanticsRole.tabBar,
+      );
+      final Rect packedGroup = tester.getRect(tabBar);
+      final List<double> packedOffsets = <double>[
+        for (final IconData icon in icons) tester.getCenter(find.byIcon(icon)).dy - packedGroup.top,
+      ];
+
       await _pumpNavigationRail(
         tester,
         navigationRail: NavigationRail(
@@ -6160,19 +6178,8 @@ void main() {
           destinations: _destinations(),
         ),
       );
-
-      final List<double> positions = <double>[
-        for (final IconData icon in <IconData>[
-          Icons.favorite,
-          Icons.bookmark_border,
-          Icons.star_border,
-          Icons.hotel,
-        ])
-          tester.getCenter(find.byIcon(icon)).dy,
-      ];
-      const double destinationHeight = 56.0;
       final Rect rail = tester.getRect(find.byType(NavigationRail));
-      final double freeSpace = rail.height - 8.0 - 4 * destinationHeight;
+      final double freeSpace = rail.height - 8.0 - packedGroup.height;
       final (double leadingSpace, double betweenSpace) = switch (alignment) {
         MainAxisAlignment.start => (0.0, 0.0),
         MainAxisAlignment.end => (freeSpace, 0.0),
@@ -6181,17 +6188,10 @@ void main() {
         MainAxisAlignment.spaceAround => (freeSpace / 8, freeSpace / 4),
         MainAxisAlignment.spaceEvenly => (freeSpace / 5, freeSpace / 5),
       };
-      for (int i = 0; i < positions.length; i += 1) {
+      for (int i = 0; i < icons.length; i += 1) {
         expect(
-          positions[i],
-          closeTo(
-            rail.top +
-                8.0 +
-                leadingSpace +
-                destinationHeight / 2 +
-                i * (destinationHeight + betweenSpace),
-            0.01,
-          ),
+          tester.getCenter(find.byIcon(icons[i])).dy,
+          closeTo(rail.top + 8.0 + leadingSpace + packedOffsets[i] + i * betweenSpace, 0.01),
         );
       }
       expect(tester.takeException(), isNull);
