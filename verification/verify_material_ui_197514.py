@@ -50,6 +50,8 @@ tool = ['dart', 'run', 'script/tool/bin/flutter_plugin_tools.dart']
 assert run('format', tool + ['format', '--packages', 'material_ui', '--base-sha', BASE, '--no-clang-format', '--no-java', '--no-kotlin']).returncode == 0
 assert run('analyze', tool + ['analyze', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
 assert run('validate', tool + ['validate', '--packages', 'material_ui', '--check-for-missing-changes', '--base-sha', BASE]).returncode == 0
+assert run('license-check', tool + ['license-check', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
+assert run('publish-check', tool + ['publish-check', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
 assert run('source-clean', ['git', 'diff', '--exit-code', '--', 'packages', 'script']).returncode == 0
 results['complete'] = True
 (OUT / 'results.json').write_text(json.dumps(results, indent=2))
