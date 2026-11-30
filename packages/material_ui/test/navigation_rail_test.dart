@@ -6148,6 +6148,73 @@ void main() {
     expect(tester.getSize(find.byType(NavigationRail)), Size.zero);
   });
 
+  for (final MainAxisAlignment alignment in MainAxisAlignment.values) {
+    testWidgets('NavigationRail distributes destinations for $alignment', (
+      WidgetTester tester,
+    ) async {
+      await _pumpNavigationRail(
+        tester,
+        navigationRail: NavigationRail(
+          mainAxisAlignment: alignment,
+          selectedIndex: 0,
+          destinations: _destinations(),
+        ),
+      );
+
+      final List<double> positions = <double>[
+        for (final IconData icon in <IconData>[
+          Icons.favorite,
+          Icons.bookmark_border,
+          Icons.star_border,
+          Icons.hotel,
+        ])
+          tester.getCenter(find.byIcon(icon)).dy,
+      ];
+      const double destinationHeight = 56.0;
+      final Rect rail = tester.getRect(find.byType(NavigationRail));
+      final double freeSpace = rail.height - 8.0 - 4 * destinationHeight;
+      final (double leadingSpace, double betweenSpace) = switch (alignment) {
+        MainAxisAlignment.start => (0.0, 0.0),
+        MainAxisAlignment.end => (freeSpace, 0.0),
+        MainAxisAlignment.center => (freeSpace / 2, 0.0),
+        MainAxisAlignment.spaceBetween => (0.0, freeSpace / 3),
+        MainAxisAlignment.spaceAround => (freeSpace / 8, freeSpace / 4),
+        MainAxisAlignment.spaceEvenly => (freeSpace / 5, freeSpace / 5),
+      };
+      for (int i = 0; i < positions.length; i += 1) {
+        expect(
+          positions[i],
+          closeTo(
+            rail.top +
+                8.0 +
+                leadingSpace +
+                destinationHeight / 2 +
+                i * (destinationHeight + betweenSpace),
+            0.01,
+          ),
+        );
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('Aligned destinations retain tab semantics', (WidgetTester tester) async {
+    final SemanticsTester semantics = SemanticsTester(tester);
+    await _pumpNavigationRail(
+      tester,
+      navigationRail: NavigationRail(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        selectedIndex: 0,
+        destinations: _destinations(),
+      ),
+    );
+    expect(
+      semantics,
+      hasSemantics(_expectedSemantics(), ignoreId: true, ignoreTransform: true, ignoreRect: true),
+    );
+    semantics.dispose();
+  });
+
   testWidgets('NavigationRail respects mainAxisAlignment', (WidgetTester tester) async {
     await _pumpNavigationRail(
       tester,
