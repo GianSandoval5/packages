@@ -1,0 +1,33 @@
+# Copyright 2026 The Flutter Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+name: Verify material_ui rail alignment
+on:
+  push:
+    branches: [ci/verify-material-ui-navigation-rail-197514]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned stable Flutter SDK
+        run: |
+          git clone --branch 3.50.1 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = ae9b586f34a8443573f82ef57c3bf914a908cbf7
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
+          git fetch --depth 1 https://github.com/flutter/packages.git 6944234080980b32f2c12afb98b693d3a55a01e7
+      - name: Baseline, patched geometry, semantics and project checks
+        run: python3 verification/verify_material_ui_197514.py
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-ui-navigation-rail-evidence
+          path: verification-results
+          retention-days: 14
