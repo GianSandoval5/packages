@@ -6200,36 +6200,39 @@ void main() {
 
   testWidgets('Aligned destinations retain tab semantics', (WidgetTester tester) async {
     final SemanticsHandle handle = tester.ensureSemantics();
-    addTearDown(handle.dispose);
-    await _pumpNavigationRail(
-      tester,
-      navigationRail: NavigationRail(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        selectedIndex: 0,
-        destinations: _destinations(),
-      ),
-    );
-    final SemanticsNode tabBar = tester.getSemantics(
-      find.byWidgetPredicate(
-        (Widget widget) => widget is Semantics && widget.properties.role == SemanticsRole.tabBar,
-      ),
-    );
-    expect(tabBar.role, SemanticsRole.tabBar);
-    final List<SemanticsNode> tabs = <SemanticsNode>[];
-    tabBar.visitChildren((SemanticsNode node) {
-      tabs.add(node);
-      return true;
-    });
-    expect(tabs, hasLength(4));
-    const List<String> labels = <String>['Abc', 'Def', 'Ghi', 'Jkl'];
-    for (int i = 0; i < tabs.length; i += 1) {
-      final SemanticsData data = tabs[i].getSemanticsData();
-      expect(tabs[i].role, SemanticsRole.tab);
-      expect(data.label, '${labels[i]}${kIsWeb ? '' : '\nTab ${i + 1} of 4'}');
-      expect(data.hasFlag(SemanticsFlag.hasSelectedState), isTrue);
-      expect(data.hasFlag(SemanticsFlag.isSelected), i == 0);
-      expect(data.hasAction(SemanticsAction.tap), isTrue);
-      expect(data.hasAction(SemanticsAction.focus), isTrue);
+    try {
+      await _pumpNavigationRail(
+        tester,
+        navigationRail: NavigationRail(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          selectedIndex: 0,
+          destinations: _destinations(),
+        ),
+      );
+      final SemanticsNode tabBar = tester.getSemantics(
+        find.byWidgetPredicate(
+          (Widget widget) => widget is Semantics && widget.properties.role == SemanticsRole.tabBar,
+        ),
+      );
+      expect(tabBar.role, SemanticsRole.tabBar);
+      final List<SemanticsNode> tabs = <SemanticsNode>[];
+      tabBar.visitChildren((SemanticsNode node) {
+        tabs.add(node);
+        return true;
+      });
+      expect(tabs, hasLength(4));
+      const List<String> labels = <String>['Abc', 'Def', 'Ghi', 'Jkl'];
+      for (int i = 0; i < tabs.length; i += 1) {
+        final SemanticsData data = tabs[i].getSemanticsData();
+        expect(tabs[i].role, SemanticsRole.tab);
+        expect(data.label, '${labels[i]}${kIsWeb ? '' : '\nTab ${i + 1} of 4'}');
+        expect(data.hasFlag(SemanticsFlag.hasSelectedState), isTrue);
+        expect(data.hasFlag(SemanticsFlag.isSelected), i == 0);
+        expect(data.hasAction(SemanticsAction.tap), isTrue);
+        expect(data.hasAction(SemanticsAction.focus), isTrue);
+      }
+    } finally {
+      handle.dispose();
     }
   });
 
