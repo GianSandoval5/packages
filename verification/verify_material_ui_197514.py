@@ -47,9 +47,9 @@ finally:
 assert run('patched-suites', ['flutter', 'test', '--no-pub', '--reporter', 'json', 'test/navigation_rail_test.dart', 'test/navigation_rail_theme_test.dart'], PACKAGE).returncode == 0
 check_test_events('patched-suites', set())
 tool = ['dart', 'run', 'script/tool/bin/flutter_plugin_tools.dart']
-assert run('format', tool + ['format', '--packages', 'material_ui', '--no-clang-format', '--no-java', '--no-kotlin']).returncode == 0
-assert run('analyze', tool + ['analyze', '--packages', 'material_ui']).returncode == 0
-assert run('validate', tool + ['validate', '--packages', 'material_ui', '--check-for-missing-changes', '--base-branch', BASE]).returncode == 0
+assert run('format', tool + ['format', '--packages', 'material_ui', '--base-sha', BASE, '--no-clang-format', '--no-java', '--no-kotlin']).returncode == 0
+assert run('analyze', tool + ['analyze', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
+assert run('validate', tool + ['validate', '--packages', 'material_ui', '--check-for-missing-changes', '--base-sha', BASE]).returncode == 0
 assert run('source-clean', ['git', 'diff', '--exit-code', '--', 'packages', 'script']).returncode == 0
 results['complete'] = True
 (OUT / 'results.json').write_text(json.dumps(results, indent=2))
