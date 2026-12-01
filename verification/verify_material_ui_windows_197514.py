@@ -33,6 +33,9 @@ def check_test_events(name, expected_failures):
     assert failed == expected_failures, (name, failed)
     assert any(x.get('type') == 'done' for x in events), name
     results[name + '_failures'] = sorted(failed)
+    completed = [x for x in events if x.get('type') == 'testDone' and not x.get('hidden', False)]
+    results[name + '_counts'] = {'passed': sum(x['result'] == 'success' and not x.get('skipped', False) for x in completed), 'failed': len(failed), 'skipped': sum(bool(x.get('skipped', False)) for x in completed)}
+    print(name, json.dumps(results[name + '_counts']), flush=True)
 
 assert run('version', ['flutter', '--version', '--machine']).returncode == 0
 assert run('pub-get', ['flutter', 'pub', 'get'], PACKAGE).returncode == 0
@@ -51,9 +54,14 @@ check_test_events('patched-suites', set())
 tool = ['dart', 'run', 'script/tool/bin/flutter_plugin_tools.dart']
 assert run('format', tool + ['format', '--packages', 'material_ui', '--base-sha', BASE, '--no-clang-format', '--no-java', '--no-kotlin']).returncode == 0
 assert run('analyze', tool + ['analyze', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
-assert run('validate', tool + ['validate', '--packages', 'material_ui', '--check-for-missing-changes', '--base-sha', BASE]).returncode == 0
+validation = run('validate', tool + ['validate', '--packages', 'material_ui', '--check-for-missing-changes', '--base-sha', BASE])
+pending = PACKAGE / 'pending_changelogs/fix_navigation_rail_main_axis_alignment.yaml'
+diagnostic = {'pending_file_exists': pending.is_file(), 'pending_native_path': str(pending), 'slash_split_tail': str(pending).split('/')[-1], 'native_basename': pending.name}
+(OUT / 'windows-path-diagnostic.json').write_text(json.dumps(diagnostic, indent=2), encoding='utf-8')
+print('path-diagnostic', json.dumps(diagnostic), flush=True)
 assert run('license-check', tool + ['license-check', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
 assert run('publish-check', tool + ['publish-check', '--packages', 'material_ui', '--base-sha', BASE]).returncode == 0
 assert run('source-clean', ['git', 'diff', '--exit-code', '--', 'packages', 'script']).returncode == 0
+assert validation.returncode == 0, 'Project validation failed; independent checks above were still executed.'
 results['complete'] = True
 (OUT / 'results.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
