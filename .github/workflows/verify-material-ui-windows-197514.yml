@@ -1,7 +1,7 @@
 # Copyright 2026 The Flutter Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-name: Verify material_ui rail on Windows
+name: Collect remaining material_ui Windows checks
 on:
   push:
     branches: [ci/verify-material-ui-windows-197514]
@@ -26,9 +26,9 @@ jobs:
           git fetch --depth 1 https://github.com/flutter/packages.git 6944234080980b32f2c12afb98b693d3a55a01e7
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "$env:RUNNER_TEMP\flutter-sdk\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      - name: Baseline, patched widget suites and project checks
+      - name: Remaining checks and unchanged license baseline
         shell: pwsh
-        run: python verification/verify_material_ui_windows_197514.py
+        run: python verification/verify_material_ui_windows_followup_197514.py
       - name: Preserve evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
