@@ -1,0 +1,537 @@
+{
+  "analysis_date": "2026-12-01",
+  "timezone": "America/Lima",
+  "authenticated_login": "GianSandoval5",
+  "account_id": 107137866,
+  "tracker": {
+    "library_file_id": "libfile_1be2a98468448191867ea50576afcaed",
+    "observed_version": 12,
+    "observed_size_bytes": 1133177,
+    "observed_modified_at": "2026-11-30T13:09:57.330709Z",
+    "write_status": "not_updated_no_attached_computer",
+    "pending_append": "Pending_Tracker_Update_2026-12-01.md"
+  },
+  "previous_report": {
+    "library_file_id": "libfile_8911e929ded88191917ae81527bf03c7",
+    "date": "2026-11-30"
+  },
+  "counts": {
+    "catalogued": 26,
+    "issues_consulted": 30,
+    "individual_issues": 10,
+    "new_analyses": 6,
+    "prior_reassessed": 1,
+    "confirmed_new_available": 0,
+    "missing_for_five_new": 5,
+    "provisional": 4,
+    "new_discards": 3,
+    "prior_prs": 7,
+    "new_functional_corrections": 0,
+    "new_prs": 0,
+    "ready": 0,
+    "merged": 0,
+    "accepted": 0
+  },
+  "approvals": {
+    "firebase_js_10641_only": "User approval 2026-11-17 retained. No Ready approval for other drafts."
+  },
+  "scope": {
+    "query": "repo:<canonical> is:issue is:open updated:>=2026-11-30",
+    "per_repo_limit": 5,
+    "exhaustive": false,
+    "rate_limit_errors_observed": 0,
+    "react_native_canonical": "react/react-native"
+  },
+  "new_analyses": [
+    {
+      "repository_number": "flutter/flutter#197698",
+      "title": "Avoid Project-object dependency notation in Flutter's Android Gradle plugin",
+      "url": "https://github.com/flutter/flutter/issues/197698",
+      "state": "open",
+      "updated_at": "2026-12-01T11:36:57Z",
+      "labels": [],
+      "assignees": [],
+      "observed_comments": [],
+      "analysis_date": "2026-12-01",
+      "status": "provisional",
+      "reopen_or_confirmation_gate": "Author has own local fix; need compatibility matrix and availability.",
+      "implementation": false,
+      "own_reproduction": false
+    },
+    {
+      "repository_number": "react/react-native#60419",
+      "title": "meta-import-risk.yml fails with \"Cannot find module .../isMetaExportedPullRequest\" on pull requests whose base.sha predates #60330",
+      "url": "https://github.com/react/react-native/issues/60419",
+      "state": "open",
+      "updated_at": "2026-12-01T00:47:09Z",
+      "labels": [
+        "Needs: Triage :mag:"
+      ],
+      "assignees": [],
+      "observed_comments": [],
+      "analysis_date": "2026-12-01",
+      "status": "provisional",
+      "reopen_or_confirmation_gate": "Need trusted-workflow design, reproducer and maintainer security review.",
+      "implementation": false,
+      "own_reproduction": false
+    },
+    {
+      "repository_number": "flutter/flutter#175519",
+      "title": "[go_router] relative navigation leads to error if user navigates quickly",
+      "url": "https://github.com/flutter/flutter/issues/175519",
+      "state": "open",
+      "updated_at": "2026-12-01T11:45:55Z",
+      "labels": [
+        "package",
+        "team-ecosystem",
+        "has reproducible steps",
+        "P2",
+        "p: go_router",
+        "p: go_router_builder",
+        "triaged-ecosystem",
+        "found in release: 3.35",
+        "found in release: 3.37"
+      ],
+      "assignees": [],
+      "observed_comments": [
+        {
+          "id": 3306253872,
+          "updated_at": "2025-09-18T08:37:46Z",
+          "url": "https://github.com/flutter/flutter/issues/175519#issuecomment-3306253872"
+        },
+        {
+          "id": 7310105260,
+          "updated_at": "2026-12-01T11:45:55Z",
+          "url": "https://github.com/flutter/flutter/issues/175519#issuecomment-7310105260"
+        }
+      ],
+      "analysis_date": "2026-12-01",
+      "status": "provisional",
+      "reopen_or_confirmation_gate": "Need current-version reproduction and relative-navigation API contract.",
+      "implementation": false,
+      "own_reproduction": false
+    },
+    {
+      "repository_number": "firebase/firebase-js-sdk#10691",
+      "title": "Auth: after #10553, a signed-out user is restored on the next load when IndexedDB was busy at startup (regression in 13.x)",
+      "url": "https://github.com/firebase/firebase-js-sdk/issues/10691",
+      "state": "open",
+      "updated_at": "2026-12-01T06:41:41Z",
+      "labels": [
+        "api: auth",
+        "needs-attention"
+      ],
+      "assignees": [
+        "hsubox76"
+      ],
+      "observed_comments": [],
+      "analysis_date": "2026-12-01",
+      "status": "discard_active_pr",
+      "reopen_or_confirmation_gate": "PR10707 closed unresolved or demonstrably independent residual case.",
+      "implementation": false,
+      "own_reproduction": false
+    },
+    {
+      "repository_number": "firebase/firebase-js-sdk#10698",
+      "title": "Firestore multi-tab: a server-side delete is never removed from secondary tabs when the limbo resolution is denied by rules (NoDocument cached with readTime 0)",
+      "url": "https://github.com/firebase/firebase-js-sdk/issues/10698",
+      "state": "open",
+      "updated_at": "2026-11-30T17:39:33Z",
+      "labels": [
+        "api: firestore"
+      ],
+      "assignees": [
+        "cherylEnkidu"
+      ],
+      "observed_comments": [],
+      "analysis_date": "2026-12-01",
+      "status": "hold_assigned",
+      "reopen_or_confirmation_gate": "Unassignment or independent residual task.",
+      "implementation": false,
+      "own_reproduction": false
+    },
+    {
+      "repository_number": "firebase/firebase-ios-sdk#17157",
+      "title": "Firebase Functions calls hang indefinitely after returning from background on iOS",
+      "url": "https://github.com/firebase/firebase-ios-sdk/issues/17157",
+      "state": "open",
+      "updated_at": "2026-11-30T09:42:00Z",
+      "labels": [
+        "api: functions",
+        "needs-info"
+      ],
+      "assignees": [],
+      "observed_comments": [
+        {
+          "id": 7263113883,
+          "updated_at": "2026-11-29T21:44:30Z",
+          "url": "https://github.com/firebase/firebase-ios-sdk/issues/17157#issuecomment-7263113883"
+        }
+      ],
+      "analysis_date": "2026-12-01",
+      "status": "discard_insufficient_reproduction",
+      "reopen_or_confirmation_gate": "Minimal repro, versions and layer-isolating traces requested by maintainer.",
+      "implementation": false,
+      "own_reproduction": false
+    }
+  ],
+  "prior_prs": [
+    {
+      "repository_number": "flutter/packages#13819",
+      "url": "https://github.com/flutter/packages/pull/13819",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-11-30T13:07:17Z",
+      "head": "66f894bb118d7202cecfe240ae0e3efe1646c6c5",
+      "branch": "fix/material-ui-navigation-rail-alignment-197514",
+      "base": "6944234080980b32f2c12afb98b693d3a55a01e7",
+      "comments": 0,
+      "review_comments": 0,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    },
+    {
+      "repository_number": "firebase/firebase-js-sdk#10689",
+      "url": "https://github.com/firebase/firebase-js-sdk/pull/10689",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-11-28T12:52:14Z",
+      "head": "ce5004a7590cf3db581c003e8a7a92af8c13324a",
+      "branch": "fix/firestore-test-launcher-platform-10683",
+      "base": "6e8b0eb9e64365fb7c4b44359949a83f865c41c4",
+      "comments": 1,
+      "review_comments": 1,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    },
+    {
+      "repository_number": "firebase/firebase-js-sdk#10680",
+      "url": "https://github.com/firebase/firebase-js-sdk/pull/10680",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-11-26T13:17:25Z",
+      "head": "010d718af38fc23720a1e56a3779e8a787a017ee",
+      "branch": "fix/firestore-empty-write-stream-10662",
+      "base": "6e8b0eb9e64365fb7c4b44359949a83f865c41c4",
+      "comments": 1,
+      "review_comments": 0,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    },
+    {
+      "repository_number": "flutter/packages#13793",
+      "url": "https://github.com/flutter/packages/pull/13793",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-11-26T12:41:59Z",
+      "head": "0eb71fa821318e3188e0db8ac7d715ff5faf9888",
+      "branch": "fix/local-auth-windows-standard-coroutines-197109",
+      "base": "da586f5c65dd9c66fd5171a928188f74bf2e8ae4",
+      "comments": 0,
+      "review_comments": 0,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    },
+    {
+      "repository_number": "react/react-native#60315",
+      "url": "https://github.com/react/react-native/pull/60315",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-11-26T13:09:32Z",
+      "head": "b65bd261e9190bf2ef504e7d6d9457453bad245d",
+      "branch": "fix/fantom-nested-text-children-60281",
+      "base": "226392d1e109dc07176d5a94e8b5d20038f50da2",
+      "comments": 1,
+      "review_comments": 0,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    },
+    {
+      "repository_number": "firebase/firebase-js-sdk#10656",
+      "url": "https://github.com/firebase/firebase-js-sdk/pull/10656",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "updated_at": "2026-11-20T12:23:35Z",
+      "head": "cd799625f50a051f4744ac9de795ea8265a9288b",
+      "branch": "fix/ai-candidate-safety-ratings-10651",
+      "base": "dd0bfd995cc13f1fd16bc928fcab05fb8ceed1ca",
+      "comments": 2,
+      "review_comments": 0,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    },
+    {
+      "repository_number": "flutter/flutter#197167",
+      "url": "https://github.com/flutter/flutter/pull/197167",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-11-22T17:24:33Z",
+      "head": "9ac25d033280c7ee6aad816df21b13be0f9e34af",
+      "branch": "fix/web-semantic-text-field-click-195812",
+      "base": "fdd55c9a3ba7af9a5a9638849867dfae8ccf80c6",
+      "comments": 0,
+      "review_comments": 0,
+      "analysis_date": "2026-12-01",
+      "head_changed_today": false
+    }
+  ],
+  "functional": {
+    "issue": "flutter/flutter#197514",
+    "pr": "flutter/packages#13819",
+    "base": "6944234080980b32f2c12afb98b693d3a55a01e7",
+    "head": "66f894bb118d7202cecfe240ae0e3efe1646c6c5",
+    "branch": "fix/material-ui-navigation-rail-alignment-197514",
+    "functional_changes_today": 0
+  },
+  "windows_runs": [
+    {
+      "run_id": 46648015581,
+      "job_id": 142644329429,
+      "head": "27afc344fd7b5dc72f690813f2d8481207745886",
+      "conclusion": "failure",
+      "stopped_at": "validate",
+      "artifact_id": 15488816863,
+      "artifact_sha256": "f7330fbf2a030d733adedf492710a2ef30fb56240101e463fec3b3324b103c02"
+    },
+    {
+      "run_id": 46649365947,
+      "job_id": 142649077547,
+      "head": "f73d130b643259816df4636abe5d33fb3015bdf7",
+      "conclusion": "failure",
+      "baseline": {
+        "passed": 3,
+        "failed": 3,
+        "skipped": 0,
+        "exit": 1,
+        "expected_failure_names": [
+          "NavigationRail distributes destinations for MainAxisAlignment.spaceBetween",
+          "NavigationRail distributes destinations for MainAxisAlignment.spaceAround",
+          "NavigationRail distributes destinations for MainAxisAlignment.spaceEvenly"
+        ]
+      },
+      "patched_suites": {
+        "passed": 121,
+        "failed": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "commands": {
+        "version": 0,
+        "pub_get": 0,
+        "tool_setup": 0,
+        "format": 0,
+        "analyze": 0,
+        "validate": 1,
+        "license_check": 1,
+        "publish_check": "not_reached",
+        "source_clean": "not_reached"
+      },
+      "artifact_id": 15488488759,
+      "artifact_size_bytes": 59224,
+      "artifact_sha256": "bc713fe3822a03d8278086a24c4d1d0eb84ed1fbeccccc25c65ac004389ac95c"
+    }
+  ],
+  "reassessed_provisional": {
+    "repository_number": "flutter/flutter#197542",
+    "state": "open",
+    "updated_at": "2026-11-30T18:19:18Z",
+    "status": "provisional",
+    "last_comment_id": 7287674609,
+    "evidence": "Maintainer welcomes PR with tests; original reporter offered implementation.",
+    "gate": "Avoid competing with reporter, native macOS regression needed; resume after existing pending work."
+  },
+  "source_evidence": [
+    "https://github.com/flutter/packages/blob/6944234080980b32f2c12afb98b693d3a55a01e7/script/tool/lib/src/validators/version_and_changelog_validator.dart#L612",
+    "https://github.com/flutter/packages/blob/6944234080980b32f2c12afb98b693d3a55a01e7/script/tool/lib/src/license_check_command.dart#L244",
+    "https://github.com/flutter/flutter/blob/5a1b24f9ad935817a3b474dfe3cde9ba2159ea7e/packages/flutter_tools/gradle/src/main/kotlin/plugins/PluginHandler.kt#L116",
+    "https://github.com/react/react-native/blob/2de6e309f917850652b8396bcf2153977ded25b7/.github/workflows/meta-import-risk.yml",
+    "https://github.com/flutter/packages/blob/0fe5aeb7f8919d5ba4a9eb47a25965c8ba516611/packages/go_router/lib/src/information_provider.dart",
+    "https://github.com/flutter/flutter/issues/197542#issuecomment-7287674609",
+    "https://github.com/firebase/firebase-ios-sdk/issues/17157#issuecomment-7263113883",
+    "https://github.com/firebase/firebase-js-sdk/pull/10707",
+    "https://github.com/flutter/packages/pull/12438",
+    "https://github.com/flutter/packages/pull/11726",
+    "https://github.com/react/react-native/pull/60313"
+  ],
+  "non_executed": [
+    "Local terminal/filesystem work: no attached computer or attach operation exposed.",
+    "Manual visual Windows application/physical devices/VoiceOver.",
+    "Android/iOS native app builds and complete material_ui suite.",
+    "New candidate repros: no implementation or own execution.",
+    "Tracker replacement: no local materialization or write; v12 preserved."
+  ],
+  "followup_ci": {
+    "branch": "ci/verify-material-ui-windows-197514",
+    "head": "1e01dbdf4e60da8980cc1d1a01eb10bd0df1ab53",
+    "run_id": 46650127556,
+    "job_id": 142651754599,
+    "conclusion": "failure",
+    "commands": {
+      "version": 0,
+      "pub_get": 0,
+      "tool_setup": 0,
+      "license_patched": 1,
+      "publish_check": 0,
+      "source_clean": 0,
+      "functional_source_identity": 128,
+      "baseline_worktree": 0,
+      "baseline_tool_setup": 0,
+      "license_baseline": 1
+    },
+    "functional_source_identity_failure": "fatal: bad object 66f894bb118d7202cecfe240ae0e3efe1646c6c5 (shallow checkout)",
+    "license_failure_paths_identical": true,
+    "license_failed_path_count": 50,
+    "artifact_id": 15489747793,
+    "artifact_size_bytes": 96739,
+    "artifact_sha256": "a2ace08ad7aa7b1419bb6ce293a0bdac44764d4e5bb99642cae249ec83f52d7e"
+  },
+  "fork_branches": {
+    "GianSandoval5/packages": [
+      {
+        "branch": "ci/verify-local-auth-standard-coroutines-197109",
+        "head": "0128c7d5d061a2641e1a34d42a4e3171b19db7ab",
+        "protected": false
+      },
+      {
+        "branch": "ci/verify-material-ui-navigation-rail-197514",
+        "head": "6c45629785eafdbfc943849fc0c06108f8fad0c9",
+        "protected": false
+      },
+      {
+        "branch": "ci/verify-material-ui-windows-197514",
+        "head": "1e01dbdf4e60da8980cc1d1a01eb10bd0df1ab53",
+        "protected": false
+      },
+      {
+        "branch": "fix/local-auth-windows-standard-coroutines-197109",
+        "head": "0eb71fa821318e3188e0db8ac7d715ff5faf9888",
+        "protected": false
+      },
+      {
+        "branch": "fix/material-ui-navigation-rail-alignment-197514",
+        "head": "66f894bb118d7202cecfe240ae0e3efe1646c6c5",
+        "protected": false
+      },
+      {
+        "branch": "main",
+        "head": "54706bdee543ca968d543028fd71dda04379cc40",
+        "protected": false
+      },
+      {
+        "branch": "reports/open-source-2026-12-01",
+        "head": "1e01dbdf4e60da8980cc1d1a01eb10bd0df1ab53",
+        "protected": false
+      }
+    ],
+    "GianSandoval5/firebase-js-sdk": [
+      {
+        "branch": "ci/verify-ai-candidate-safety-ratings-10651",
+        "head": "4adb89eec2c6addfd7f16508e0c03f9fa2e35d69",
+        "protected": false
+      },
+      {
+        "branch": "ci/verify-firestore-empty-write-stream-10662",
+        "head": "2bd23cca73131bca67d403b2f1c33e155c4fa5a0",
+        "protected": false
+      },
+      {
+        "branch": "ci/verify-firestore-test-launcher-platform-10683",
+        "head": "5f5a3056189a10e3860d9bc976a62bfc79c2eb59",
+        "protected": false
+      },
+      {
+        "branch": "fix/ai-candidate-safety-ratings-10651",
+        "head": "cd799625f50a051f4744ac9de795ea8265a9288b",
+        "protected": false
+      },
+      {
+        "branch": "fix/firestore-empty-write-stream-10662",
+        "head": "010d718af38fc23720a1e56a3779e8a787a017ee",
+        "protected": false
+      },
+      {
+        "branch": "fix/firestore-test-launcher-platform-10683",
+        "head": "ce5004a7590cf3db581c003e8a7a92af8c13324a",
+        "protected": false
+      },
+      {
+        "branch": "main",
+        "head": "dd0bfd995cc13f1fd16bc928fcab05fb8ceed1ca",
+        "protected": false
+      }
+    ],
+    "GianSandoval5/flutter": [
+      {
+        "branch": "fix/web-semantic-text-field-click-195812",
+        "head": "9ac25d033280c7ee6aad816df21b13be0f9e34af",
+        "protected": false
+      },
+      {
+        "branch": "master",
+        "head": "fdd55c9a3ba7af9a5a9638849867dfae8ccf80c6",
+        "protected": false
+      }
+    ],
+    "GianSandoval5/plus_plugins": [
+      {
+        "branch": "main",
+        "head": "6427bc6c3b3a1fe3a3c468a5f487753074b135e8",
+        "protected": false
+      },
+      {
+        "branch": "update/package_info_plus",
+        "head": "9a10c46873b2973c72bedea9333311e1bd5a9bda",
+        "protected": false
+      },
+      {
+        "branch": "update/share_plus-win32-constraint",
+        "head": "f6d8abed51a34de317ce1623aaef61e879c1fa1d",
+        "protected": false
+      }
+    ],
+    "GianSandoval5/react-native": [
+      {
+        "branch": "ci/verify-fantom-nested-text-60281",
+        "head": "b238e1aa4021ec30cf6ad904bcd0b5d19122f21d",
+        "protected": false
+      },
+      {
+        "branch": "fix/fantom-nested-text-children-60281",
+        "head": "b65bd261e9190bf2ef504e7d6d9457453bad245d",
+        "protected": false
+      },
+      {
+        "branch": "main",
+        "head": "dce80ca65a1848e4131f1292c31c87f36bed1e10",
+        "protected": false
+      }
+    ]
+  },
+  "source_identity_api": {
+    "functional_tree": "51ba554b2fa7f9d8006d181c3d3ed53b1e17e4fc",
+    "ci_tree": "c08abe48446c4aeba00019b60657e0db4a50da95",
+    "truncated": false,
+    "identical_subtrees": {
+      "packages": "f58404b12527fadd9f2ddb8ff23548bd5dafafa6",
+      "script": "335237a528acb04180f274ae62d75ae051a2a4f5",
+      "third_party": "9de9c8d91246c15135700483ed49ad4fd7dca8c7"
+    }
+  },
+  "implementation_state": {
+    "investigated": true,
+    "new_functional_implementation": false,
+    "prior_navigation_rail_implemented": true,
+    "windows_widget_suites_validated": true,
+    "windows_all_project_checks_validated": false,
+    "published_new_pr": false,
+    "promoted_ready": false,
+    "accepted": false
+  }
+}
