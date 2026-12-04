@@ -39,7 +39,7 @@ void main() {
                 ),
               ],
             );
-            final router = await createRouter(<RouteBase>[
+            final GoRouter router = await createRouter(<RouteBase>[
               if (useShell)
                 ShellRoute(builder: (_, _, Widget child) => child, routes: <RouteBase>[home])
               else
