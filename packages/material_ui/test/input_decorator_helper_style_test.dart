@@ -26,7 +26,7 @@ Future<TextStyle> renderedHelperStyle(
 }
 
 void main() {
-  for (final bool useMaterial3 in <bool>[false, true]) {
+  for (final useMaterial3 in <bool>[false, true]) {
     group('Helper widget style (Material ${useMaterial3 ? 3 : 2})', () {
       testWidgets('inherits the same defaults as helperText', (WidgetTester tester) async {
         final TextStyle fromText = await renderedHelperStyle(
@@ -46,7 +46,7 @@ void main() {
       });
 
       testWidgets('inherits the decoration theme helper style', (WidgetTester tester) async {
-        const TextStyle style = TextStyle(fontSize: 18, color: Colors.purple);
+        const style = TextStyle(fontSize: 18, color: Colors.purple);
         final TextStyle rendered = await renderedHelperStyle(
           tester,
           useMaterial3: useMaterial3,
@@ -58,7 +58,7 @@ void main() {
       });
 
       testWidgets('passes helperStyle through a composite helper', (WidgetTester tester) async {
-        const TextStyle style = TextStyle(fontSize: 17, color: Colors.orange);
+        const style = TextStyle(fontSize: 17, color: Colors.orange);
         final TextStyle rendered = await renderedHelperStyle(
           tester,
           useMaterial3: useMaterial3,
@@ -72,7 +72,7 @@ void main() {
       });
 
       testWidgets('preserves the helper Text explicit style', (WidgetTester tester) async {
-        const TextStyle explicit = TextStyle(fontSize: 21, color: Colors.green);
+        const explicit = TextStyle(fontSize: 21, color: Colors.green);
         final TextStyle rendered = await renderedHelperStyle(
           tester,
           useMaterial3: useMaterial3,
