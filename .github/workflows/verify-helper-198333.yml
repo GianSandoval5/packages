@@ -1,0 +1,33 @@
+# Copyright 2013 The Flutter Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+name: Verify Material helper widget style
+on:
+  push:
+    branches: [ci/verify-material-helper-style-198333]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Flutter SDK
+        run: |
+          git clone --branch 3.50.2 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          git fetch --depth 1 https://github.com/flutter/packages.git a6c7ab9880367021cfad40d592f221ebe4eaccb4
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" --disable-analytics
+      - name: Verify baseline, regression, related suites and repository checks
+        run: python3 verification/verify_helper_198333.py
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-helper-style-evidence
+          path: verification-results
+          retention-days: 90
